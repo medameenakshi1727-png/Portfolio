@@ -1,0 +1,626 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080914">
+  <meta name="description" content="Meenakshi Meda — B.Tech Computer Science student and aspiring software developer.">
+  <title>Meenakshi Meda | Portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #080914;
+      --panel: rgba(255,255,255,.055);
+      --line: rgba(255,255,255,.12);
+      --text: #f5f5ff;
+      --muted: #a7a9c2;
+      --purple: #a78bfa;
+      --cyan: #67e8f9;
+      --pink: #f0abfc;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "DM Sans", sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(124,58,237,.18), transparent 28%),
+        radial-gradient(circle at 90% 30%, rgba(34,211,238,.12), transparent 25%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .wrap {
+      width: min(1100px, 90%);
+      margin: auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(8,9,20,.78);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    nav {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      font: 700 1.35rem "Space Grotesk";
+      letter-spacing: -1px;
+    }
+
+    .logo span {
+      color: var(--cyan);
+    }
+
+    .links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+
+    .links a {
+      font-size: .92rem;
+      color: var(--muted);
+      transition: .2s;
+    }
+
+    .links a:hover {
+      color: var(--cyan);
+    }
+
+    .hero {
+      min-height: 660px;
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      align-items: center;
+      gap: 40px;
+      padding: 85px 0;
+    }
+
+    .tag {
+      display: inline-block;
+      color: var(--cyan);
+      font-size: .8rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    h1, h2, h3 {
+      font-family: "Space Grotesk";
+      line-height: 1.15;
+    }
+
+    h1 {
+      font-size: clamp(3.2rem, 8vw, 6.2rem);
+      letter-spacing: -4px;
+      margin: 18px 0;
+    }
+
+    .gradient {
+      background: linear-gradient(90deg, var(--purple), var(--cyan), var(--pink));
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.08rem;
+      max-width: 590px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 30px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 20px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      font-weight: 700;
+      transition: .2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      border-color: var(--cyan);
+    }
+
+    .primary {
+      background: linear-gradient(100deg, #7c3aed, #0891b2);
+      border: 0;
+    }
+
+    .orb-wrap {
+      display: grid;
+      place-items: center;
+      min-height: 330px;
+    }
+
+    .orb {
+      width: min(300px, 70vw);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font: 700 7rem "Space Grotesk";
+      color: #fff;
+      background: radial-gradient(circle at 35% 30%, #d8b4fe, #7c3aed 35%, #0e7490 72%, #090a18);
+      box-shadow: 0 0 80px rgba(139,92,246,.32), inset -20px -25px 50px rgba(0,0,0,.35);
+      position: relative;
+    }
+
+    .orb:after {
+      content: "";
+      position: absolute;
+      inset: -18px;
+      border: 1px solid rgba(103,232,249,.35);
+      border-radius: 50%;
+      transform: rotate(-25deg) scaleY(.35);
+    }
+
+    section {
+      padding: 82px 0;
+      scroll-margin-top: 75px;
+    }
+
+    .section-head {
+      margin-bottom: 30px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      margin-top: 10px;
+      letter-spacing: -1.5px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 28px;
+      backdrop-filter: blur(12px);
+    }
+
+    .about {
+      display: grid;
+      grid-template-columns: .7fr 1.3fr;
+      gap: 22px;
+    }
+
+    .about-mark {
+      display: grid;
+      place-items: center;
+      min-height: 220px;
+      font: 700 5rem "Space Grotesk";
+      color: var(--cyan);
+      background: linear-gradient(135deg, rgba(124,58,237,.2), rgba(34,211,238,.1));
+    }
+
+    .card p {
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .skill h3 {
+      margin-bottom: 8px;
+    }
+
+    .skill p {
+      font-size: .92rem;
+    }
+
+    .project {
+      border-color: rgba(103,232,249,.25);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project:before {
+      content: "";
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: rgba(34,211,238,.08);
+      right: -70px;
+      top: -70px;
+    }
+
+    .project h3 {
+      font-size: 1.5rem;
+      margin: 12px 0;
+    }
+
+    .chips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 18px 0;
+    }
+
+    .chip {
+      font-size: .8rem;
+      padding: 6px 11px;
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      color: var(--cyan);
+    }
+
+    .project-links {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 16px;
+    }
+
+    .timeline-item {
+      border-left: 2px solid var(--purple);
+      padding: 5px 0 5px 20px;
+    }
+
+    .timeline-item small {
+      color: var(--cyan);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .timeline-item h3 {
+      margin: 5px 0 7px;
+    }
+
+    .contact {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .contact p {
+      max-width: 600px;
+      margin-top: 10px;
+    }
+
+    footer {
+      padding: 28px 0;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      text-align: center;
+      font-size: .9rem;
+    }
+
+    @media(max-width:760px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 65px 0;
+      }
+
+      .hero p {
+        margin: auto;
+      }
+
+      .actions {
+        justify-content: center;
+      }
+
+      .orb-wrap {
+        min-height: 250px;
+      }
+
+      .orb {
+        width: 210px;
+        font-size: 5rem;
+      }
+
+      .about {
+        grid-template-columns: 1fr;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .links {
+        gap: 12px;
+        justify-content: center;
+      }
+
+      nav {
+        padding: 14px 0;
+        flex-direction: column;
+      }
+
+      .links a {
+        font-size: .82rem;
+      }
+
+      h1 {
+        letter-spacing: -2px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <nav class="wrap">
+    <a class="logo" href="#home">Meenakshi<span>.</span></a>
+
+    <ul class="links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+
+  <div class="hero wrap" id="home">
+    <div>
+      <span class="tag">B.Tech CSE · Aspiring Developer</span>
+
+      <h1>Build.<br><span class="gradient">Learn.</span><br>Create.</h1>
+
+      <p>
+        Hello, I'm <strong>Meenakshi Meda</strong>, a Computer Science and Engineering student interested in web development and building practical applications. I enjoy learning new technologies and improving my problem-solving skills.
+      </p>
+
+      <div class="actions">
+        <a class="btn primary" href="#projects">Explore My Project ↗</a>
+        <a class="btn" href="#contact">Connect With Me</a>
+      </div>
+    </div>
+
+    <div class="orb-wrap">
+      <div class="orb">M.</div>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">01 / About</span>
+        <h2>A little about me</h2>
+      </div>
+
+      <div class="about">
+        <div class="card about-mark">M.</div>
+
+        <div class="card">
+          <h3>Meenakshi Meda</h3>
+          <p style="margin-top:12px">
+            I am pursuing a B.Tech in Computer Science and Engineering at Dhanekula Institute of Engineering and Technology. I am motivated to apply my technical skills, gain practical experience, and contribute to real-world software projects. I value continuous learning, teamwork, and problem-solving.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">02 / Skills</span>
+        <h2>My technical toolkit</h2>
+        <p>Skills listed in my resume and technologies used in my project.</p>
+      </div>
+
+      <div class="grid">
+        <article class="card skill">
+          <h3>HTML</h3>
+          <p>Structuring clean and accessible web pages.</p>
+        </article>
+
+        <article class="card skill">
+          <h3>CSS</h3>
+          <p>Styling responsive and user-friendly interfaces.</p>
+        </article>
+
+        <article class="card skill">
+          <h3>Python</h3>
+          <p>Programming and application development.</p>
+        </article>
+
+        <article class="card skill">
+          <h3>Django</h3>
+          <p>Python web framework used in my library project.</p>
+        </article>
+
+        <article class="card skill">
+          <h3>JavaScript</h3>
+          <p>Adding interactive behaviour to web pages.</p>
+        </article>
+
+        <article class="card skill">
+          <h3>Frontend Designing</h3>
+          <p>Creating clear layouts and user interfaces.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">03 / Featured Project</span>
+        <h2>What I've been building</h2>
+      </div>
+
+      <article class="card project">
+        <span class="tag">Web Application</span>
+        <h3>Smart Library Management System</h3>
+
+        <p>
+          A web-based library management system developed to help manage books and library records efficiently. The project brings library-related information together in one application.
+        </p>
+
+        <div class="chips">
+          <span class="chip">Python</span>
+          <span class="chip">Django</span>
+          <span class="chip">HTML</span>
+          <span class="chip">CSS</span>
+          <span class="chip">JavaScript</span>
+        </div>
+
+        <div class="project-links">
+          <a class="btn primary" href="https://digitallibrarysystem-iude.onrender.com" target="_blank" rel="noopener noreferrer">View Live Project ↗</a>
+
+          <a class="btn" href="https://github.com/medameenakshi1727-png" target="_blank" rel="noopener noreferrer">GitHub Profile ↗</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">04 / Education & Experience</span>
+        <h2>My journey</h2>
+      </div>
+
+      <div class="card timeline">
+        <div class="timeline-item">
+          <small>Currently pursuing</small>
+          <h3>B.Tech — Computer Science and Engineering</h3>
+          <p>Dhanekula Institute of Engineering and Technology · CGPA: 8.13</p>
+        </div>
+
+        <div class="timeline-item">
+          <small>Completed</small>
+          <h3>Diploma</h3>
+          <p>Dhanekula Institute of Engineering and Technology</p>
+        </div>
+
+        <div class="timeline-item">
+          <small>Completed</small>
+          <h3>10th Class</h3>
+          <p>Sri Srinivasa E.M. High School, Pamarru · 71.6%</p>
+        </div>
+
+        <div class="timeline-item">
+          <small>6-month internship</small>
+          <h3>South Central Railway</h3>
+          <p>Vijayawada · Completed during Diploma studies.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="strengths">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">05 / Strengths</span>
+        <h2>How I work</h2>
+      </div>
+
+      <div class="grid">
+        <article class="card skill">
+          <h3>Quick Learner</h3>
+          <p>Ready to learn and practise new concepts.</p>
+        </article>
+
+        <article class="card skill">
+          <h3>Teamwork</h3>
+          <p>Enjoy working and learning with others.</p>
+        </article>
+
+        <article class="card skill">
+          <h3>Problem-Solving</h3>
+          <p>Interested in understanding problems and finding solutions.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">06 / Contact</span>
+        <h2>Let's connect</h2>
+      </div>
+
+      <div class="card contact">
+        <div>
+          <h3>Open to learning and internship opportunities</h3>
+          <p>I'm interested in gaining practical experience, collaborating on projects, and growing as a software developer.</p>
+        </div>
+
+        <div class="actions">
+          <a class="btn primary" href="https://www.linkedin.com/in/meda-meenakshi-060369308/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+
+          <a class="btn" href="https://github.com/medameenakshi1727-png" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+
+          <a class="btn" href="mailto:medameenakshi1727@gmail.com">Email ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  © <span id="year"></span> Meenakshi Meda · Built with HTML, CSS & JavaScript
+</footer>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
